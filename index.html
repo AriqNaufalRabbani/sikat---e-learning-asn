@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIKAT — Sistem E-Learning Pemerintah Daerah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0F2044;
+    --navy-mid: #1A3260;
+    --blue: #1E50A2;
+    --accent: #D4A017;
+    --accent-light: #F5E6B3;
+    --teal: #1B7A7A;
+    --teal-light: #E0F2F2;
+    --white: #FFFFFF;
+    --bg: #F4F6FA;
+    --bg2: #EEF1F8;
+    --border: #D5DCE8;
+    --text: #0F2044;
+    --text-mid: #3A5080;
+    --text-light: #7289AA;
+    --success: #1A8A4A;
+    --success-bg: #E6F5EC;
+    --error: #C0392B;
+    --error-bg: #FAE9E7;
+    --shadow: 0 2px 16px rgba(15,32,68,0.08);
+    --shadow-lg: 0 8px 40px rgba(15,32,68,0.13);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  h1,h2,h3,h4 { font-family: 'Fraunces', serif; line-height: 1.2; }
+
+  /* ── LAYOUT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--navy);
+    color: white;
+    padding: 0 clamp(1rem,4vw,2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15,32,68,0.18);
+  }
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-badge {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .logo-text .brand { font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; letter-spacing: 1px; }
+  .logo-text .sub { font-size: 10px; color: #8FA5CC; letter-spacing: 1.5px; text-transform: uppercase; }
+  .topbar-user {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #8FA5CC;
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 13px; color: var(--navy);
+    flex-shrink: 0;
+  }
+  .user-name { color: white; font-weight: 500; display: none; }
+  @media(min-width:480px){ .user-name { display: block; } }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-light);
+    padding: 14px clamp(1rem,4vw,2.5rem);
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb span.sep { color: var(--border); }
+  .breadcrumb .bc-active { color: var(--blue); font-weight: 500; }
+  .breadcrumb-btn { background: none; border: none; cursor: pointer; color: var(--text-mid); font-size: 13px; font-family: inherit; }
+  .breadcrumb-btn:hover { color: var(--blue); }
+
+  /* ── HERO / LOGIN ── */
+  #page-login {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .login-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(2rem,5vw,3rem);
+    width: 100%; max-width: 440px;
+    animation: slideUp .5s ease;
+  }
+  .login-header { text-align: center; margin-bottom: 2rem; }
+  .login-logo {
+    width: 60px; height: 60px;
+    background: var(--navy);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .login-logo span { font-family: 'Fraunces', serif; font-weight: 700; font-size: 26px; color: var(--accent); }
+  .login-header h1 { font-size: 26px; color: var(--navy); margin-bottom: 4px; }
+  .login-header p { font-size: 14px; color: var(--text-light); }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; letter-spacing: .3px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--blue); background: white; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(15,32,68,.25); }
+  .btn-accent { background: var(--accent); color: var(--navy); }
+  .btn-accent:hover { background: #c09012; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212,160,23,.3); }
+  .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .btn-outline:hover { background: var(--blue); color: white; }
+  .btn-sm { padding: 8px 16px; font-size: 13px; }
+  .btn-full { width: 100%; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .login-footer { margin-top: 1.5rem; text-align: center; font-size: 12px; color: var(--text-light); }
+
+  /* ── DASHBOARD ── */
+  #page-dashboard .inner { padding: clamp(1.5rem,4vw,2.5rem); max-width: 1100px; margin: 0 auto; }
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1E50A2 100%);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem,4vw,2.5rem);
+    color: white;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-banner::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(212,160,23,.15);
+  }
+  .welcome-banner::after {
+    content: '';
+    position: absolute; bottom: -30px; right: 60px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+  }
+  .welcome-banner h2 { font-size: clamp(20px,3vw,26px); margin-bottom: 6px; }
+  .welcome-banner p { font-size: 14px; color: #8FA5CC; }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .stat-card .val { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700; color: var(--accent); }
+  .stat-card .lbl { font-size: 12px; color: #8FA5CC; margin-top: 2px; }
+  .section-title { font-size: 18px; color: var(--navy); margin-bottom: 1rem; font-weight: 600; }
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .module-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card:hover { box-shadow: var(--shadow-lg); border-color: var(--blue); transform: translateY(-2px); }
+  .module-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--blue);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .25s;
+  }
+  .module-card:hover::before { transform: scaleX(1); }
+  .module-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 1rem;
+  }
+  .module-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; font-family: 'Fraunces', serif; }
+  .module-card p { font-size: 13px; color: var(--text-light); margin-bottom: 1rem; }
+  .module-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-light); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .pill-blue { background: #E8EEF8; color: var(--blue); }
+  .pill-green { background: var(--success-bg); color: var(--success); }
+  .pill-gold { background: var(--accent-light); color: #7A5E00; }
+  .progress-bar { height: 5px; background: var(--bg2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 99px; transition: width .6s ease; }
+
+  /* ── QUIZ PAGE ── */
+  #page-quiz .inner { padding: clamp(1rem,3vw,2rem); max-width: 820px; margin: 0 auto; }
+  .quiz-header {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .quiz-title { font-size: 18px; color: var(--navy); }
+  .quiz-progress-label { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+  .timer {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .timer.warning { color: var(--error); border-color: var(--error); background: var(--error-bg); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+  .quiz-progress-bar { height: 6px; background: var(--bg2); border-radius: 99px; overflow: hidden; margin-top: .6rem; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 99px; transition: width .4s ease; }
+
+  .question-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem,4vw,2rem);
+    border: 1.5px solid var(--border);
+    margin-bottom: 1.5rem;
+    animation: slideUp .35s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .q-number {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--blue);
+    background: #E8EEF8; border-radius: 20px;
+    padding: 3px 12px; margin-bottom: 1rem;
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .q-text { font-size: clamp(15px,2.5vw,17px); color: var(--text); margin-bottom: 1.5rem; line-height: 1.7; }
+  .options { display: flex; flex-direction: column; gap: .75rem; }
+  .option {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .18s;
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .option:hover { border-color: var(--blue); background: #EEF2FA; }
+  .option.selected { border-color: var(--blue); background: #E8EEF8; }
+  .option.correct { border-color: var(--success); background: var(--success-bg); pointer-events: none; }
+  .option.wrong { border-color: var(--error); background: var(--error-bg); pointer-events: none; }
+  .option.disabled { pointer-events: none; opacity: .6; }
+  .option-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: white;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px;
+    flex-shrink: 0;
+    transition: all .18s;
+    color: var(--text-mid);
+  }
+  .option.selected .option-letter { background: var(--blue); border-color: var(--blue); color: white; }
+  .option.correct .option-letter { background: var(--success); border-color: var(--success); color: white; }
+  .option.wrong .option-letter { background: var(--error); border-color: var(--error); color: white; }
+
+  .feedback-box {
+    margin-top: 1rem;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+  }
+  .feedback-box.show { display: flex; align-items: flex-start; gap: 10px; }
+  .feedback-box.correct-fb { background: var(--success-bg); color: var(--success); border: 1px solid #A8DFBE; }
+  .feedback-box.wrong-fb { background: var(--error-bg); color: var(--error); border: 1px solid #ECA8A1; }
+  .fb-icon { font-size: 18px; flex-shrink: 0; }
+
+  .quiz-nav {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .q-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+  .q-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border);
+    transition: background .2s;
+  }
+  .q-dot.answered { background: var(--blue); }
+  .q-dot.current { background: var(--accent); }
+  .q-dot.correct-dot { background: var(--success); }
+  .q-dot.wrong-dot { background: var(--error); }
+
+  /* ── RESULT PAGE ── */
+  #page-result .inner { padding: clamp(1.5rem,4vw,2.5rem); max-width: 720px; margin: 0 auto; text-align: center; }
+  .result-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem,5vw,3rem);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    animation: slideUp .5s ease;
+  }
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .score-circle svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .score-circle .score-val { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; z-index: 1; }
+  .score-circle .score-lbl { font-size: 12px; color: var(--text-light); z-index: 1; }
+  .result-title { font-size: clamp(22px,4vw,28px); color: var(--navy); margin-bottom: 8px; }
+  .result-sub { font-size: 14px; color: var(--text-light); margin-bottom: 2rem; }
+  .result-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .result-stat { background: var(--bg); border-radius: 10px; padding: 1rem; }
+  .result-stat .rv { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; }
+  .result-stat .rl { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .result-stat.rv-correct .rv { color: var(--success); }
+  .result-stat.rv-wrong .rv { color: var(--error); }
+  .result-stat.rv-skip .rv { color: var(--accent); }
+  .review-section { text-align: left; margin-top: 2rem; }
+  .review-item {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: .75rem;
+    font-size: 13px;
+  }
+  .review-item.ri-correct { border-color: #A8DFBE; background: var(--success-bg); }
+  .review-item.ri-wrong { border-color: #ECA8A1; background: var(--error-bg); }
+  .review-item .ri-q { font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .review-item .ri-a { color: var(--text-mid); }
+  .result-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+
+  /* ── CERTIFICATE ── */
+  .cert-banner {
+    background: linear-gradient(135deg, #7A5E00 0%, var(--accent) 100%);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    color: white;
+  }
+  .cert-banner-icon { font-size: 36px; }
+  .cert-banner h3 { font-size: 16px; margin-bottom: 2px; }
+  .cert-banner p { font-size: 13px; opacity: .8; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:480px){
+    .result-stats { grid-template-columns: repeat(3,1fr); }
+    .result-stat .rv { font-size: 18px; }
+  }
+  @media(max-width:360px){
+    .result-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── UTILS ── */
+  .mt1 { margin-top: .5rem; }
+  .mt2 { margin-top: 1rem; }
+  .mt3 { margin-top: 1.5rem; }
+  .flex-between { display:flex; align-items:center; justify-content:space-between; }
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; }
+  #toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: white;
+    padding: 10px 20px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: LOGIN
+═══════════════════════════════════════════════════════ -->
+<div class="page active">
+  <div id="page-login">
+    <div style="position:absolute;top:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;">
+      <span style="width:40px;height:1px;background:rgba(255,255,255,.2)"></span>
+      SIKAT E-Learning
+      <span style="width:40px;height:1px;background:rgba(255,255,255,.2)"></span>
+    </div>
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo"><span>S</span></div>
+        <h1>Selamat Datang</h1>
+        <p>Sistem Informasi Kompetensi &amp; Pelatihan<br/>Aparatur Sipil Negara</p>
+      </div>
+      <div class="form-group">
+        <label>NIP / Username</label>
+        <input type="text" id="inp-nip" placeholder="Masukkan NIP Anda" value="199001012015011001" />
+      </div>
+      <div class="form-group">
+        <label>Kata Sandi</label>
+        <input type="password" id="inp-pass" placeholder="Masukkan kata sandi" value="••••••••" />
+      </div>
+      <div class="form-group">
+        <label>Unit Kerja</label>
+        <select id="inp-unit">
+          <option>Dinas Pendidikan</option>
+          <option>Dinas Kesehatan</option>
+          <option selected>Bagian Umum Sekretariat</option>
+          <option>BPKAD</option>
+          <option>Dinas PUPR</option>
+          <option>Dinas Kominfo</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Masuk ke SIKAT</button>
+      <div class="login-footer">
+        Hak akses diatur oleh BKPSDM &bull; Versi 3.2.1
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TOPBAR (shared)
+═══════════════════════════════════════════════════════ -->
+<div id="shared-topbar" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-badge">S</div>
+      <div class="logo-text">
+        <div class="brand">SIKAT</div>
+        <div class="sub">E-Learning ASN</div>
+      </div>
+    </div>
+    <div class="topbar-user">
+      <span id="tb-unit" style="display:none;font-size:12px;"></span>
+      <div class="avatar" id="tb-avatar">DK</div>
+      <span class="user-name" id="tb-name">Dewi Kusuma</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: DASHBOARD
+═══════════════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div id="bc-dashboard" style="display:none;">
+    <div class="breadcrumb">
+      <span class="bc-active">🏠 Beranda</span>
+    </div>
+  </div>
+  <div class="inner">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8FA5CC;margin-bottom:6px;">Selamat Datang</p>
+      <h2 id="wb-name">Dewi Kusuma Rahayu, S.AP.</h2>
+      <p id="wb-unit">Bagian Umum Sekretariat &bull; NIP: 199001012015011001</p>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="val">3</div>
+          <div class="lbl">Modul Selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="val">86</div>
+          <div class="lbl">Rata-rata Nilai</div>
+        </div>
+        <div class="stat-card">
+          <div class="val">2</div>
+          <div class="lbl">Sertifikat Diterima</div>
+        </div>
+        <div class="stat-card">
+          <div class="val">5</div>
+          <div class="lbl">Modul Tersedia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modules -->
+    <div class="flex-between" style="margin-bottom:1rem;">
+      <div class="section-title" style="margin:0">📚 Modul Pelatihan</div>
+      <span class="pill pill-blue">5 Modul</span>
+    </div>
+    <div class="module-grid" id="module-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: QUIZ
+═══════════════════════════════════════════════════════ -->
+<div id="page-quiz" class="page">
+  <div class="breadcrumb">
+    <button class="breadcrumb-btn" onclick="goToDashboard()">🏠 Beranda</button>
+    <span class="sep">›</span>
+    <span id="bc-quiz-title" class="bc-active">Kuis</span>
+  </div>
+  <div class="inner">
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <div>
+        <div class="quiz-title" id="quiz-title">—</div>
+        <div class="quiz-progress-label" id="quiz-prog-label">Soal 1 dari 10</div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-prog-fill" style="width:10%"></div>
+        </div>
+      </div>
+      <div class="timer" id="timer">⏱ 25:00</div>
+    </div>
+
+    <!-- Question -->
+    <div class="question-card" id="question-card">
+      <div class="q-number" id="q-number">Soal 1</div>
+      <div class="q-text" id="q-text">Loading…</div>
+      <div class="options" id="options-container"></div>
+      <div class="feedback-box" id="feedback-box">
+        <span class="fb-icon" id="fb-icon">✅</span>
+        <div id="fb-text"></div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="quiz-nav">
+      <div class="q-dots" id="q-dots"></div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" id="btn-prev" onclick="prevQuestion()" disabled>← Sebelumnya</button>
+        <button class="btn btn-primary btn-sm" id="btn-next" onclick="nextQuestion()">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: RESULT
+═══════════════════════════════════════════════════════ -->
+<div id="page-result" class="page">
+  <div class="breadcrumb">
+    <button class="breadcrumb-btn" onclick="goToDashboard()">🏠 Beranda</button>
+    <span class="sep">›</span>
+    <span id="bc-result-mod">Modul</span>
+    <span class="sep">›</span>
+    <span class="bc-active">Hasil Kuis</span>
+  </div>
+  <div class="inner">
+    <div class="result-card">
+      <!-- Score Circle -->
+      <div class="score-circle" id="score-circle">
+        <svg viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#EEF1F8" stroke-width="10"/>
+          <circle cx="70" cy="70" r="60" fill="none" stroke="var(--blue)" stroke-width="10"
+            stroke-dasharray="376.99" stroke-dashoffset="376.99"
+            id="score-arc" stroke-linecap="round" style="transition:stroke-dashoffset 1.2s ease"/>
+        </svg>
+        <div class="score-val" id="res-score">0</div>
+        <div class="score-lbl">Nilai</div>
+      </div>
+
+      <h2 class="result-title" id="res-title">Selamat!</h2>
+      <p class="result-sub" id="res-sub">Anda berhasil menyelesaikan kuis dengan baik.</p>
+
+      <!-- Certificate banner (conditional) -->
+      <div class="cert-banner" id="cert-banner" style="display:none;">
+        <div class="cert-banner-icon">🏅</div>
+        <div>
+          <h3>Sertifikat Tersedia</h3>
+          <p>Anda lulus dengan nilai ≥ 75. Sertifikat kompetensi dapat diunduh.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="result-stats">
+        <div class="result-stat rv-correct">
+          <div class="rv" id="res-correct">0</div>
+          <div class="rl">✅ Benar</div>
+        </div>
+        <div class="result-stat rv-wrong">
+          <div class="rv" id="res-wrong">0</div>
+          <div class="rl">❌ Salah</div>
+        </div>
+        <div class="result-stat rv-skip">
+          <div class="rv" id="res-time">00:00</div>
+          <div class="rl">⏱ Waktu</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Review -->
+      <div class="review-section">
+        <div class="section-title">🔍 Pembahasan Jawaban</div>
+        <div id="review-list"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="result-actions">
+        <button class="btn btn-outline" onclick="goToDashboard()">← Kembali ke Beranda</button>
+        <button class="btn btn-accent" id="btn-cert" onclick="showToast('Sertifikat berhasil diunduh!')" style="display:none;">⬇ Unduh Sertifikat</button>
+        <button class="btn btn-primary" onclick="retryQuiz()">🔄 Ulangi Kuis</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const MODULES = [
+  {
+    id: 'integritas',
+    icon: '⚖️',
+    iconBg: '#E8EEF8',
+    title: 'Integritas &amp; Etika ASN',
+    desc: 'Memahami kode etik, perilaku, dan standar integritas bagi Aparatur Sipil Negara.',
+    questions: 10, mins: 25,
+    category: 'Wajib',
+    progress: 100,
+    passed: true,
+    questions_data: [
+      { q: 'Menurut UU ASN No. 5 Tahun 2014, yang dimaksud dengan ASN adalah…', opts: ['Pegawai Negeri Sipil saja', 'Pegawai Pemerintah dengan Perjanjian Kerja saja', 'PNS dan PPPK yang bekerja pada instansi pemerintah', 'Seluruh karyawan yang digaji negara termasuk BUMN'], ans: 2, exp: 'UU ASN Pasal 1 mendefinisikan ASN sebagai PNS dan PPPK yang diangkat oleh pejabat pembina kepegawaian dan bekerja pada instansi pemerintah.' },
+      { q: 'Nilai-nilai dasar ASN BerAKHLAK terdiri dari 7 nilai. Huruf "K" merujuk pada nilai…', opts: ['Kompeten', 'Kolaboratif', 'Kreatif', 'Komunikatif'], ans: 1, exp: '"K" dalam BerAKHLAK merujuk pada Kolaboratif, yang mendorong sinergi demi hasil yang lebih baik.' },
+      { q: 'Seorang ASN menerima hadiah dari rekanan pengadaan barang senilai Rp500.000. Tindakan yang tepat adalah…', opts: ['Menerima karena nilainya kecil', 'Menolak dan melaporkan ke atasan', 'Menerima asal tidak dicatat', 'Menerima lalu donasikan'], ans: 1, exp: 'ASN wajib menolak segala bentuk gratifikasi dari pihak yang berkaitan dengan tugas, berapa pun nilainya.' },
+      { q: 'Konflik kepentingan pada ASN adalah situasi dimana…', opts: ['ASN terlibat dalam dua proyek sekaligus', 'Kepentingan pribadi berpotensi mempengaruhi objektivitas tugas', 'ASN merangkap jabatan di dua instansi', 'Dua ASN bersaing dalam promosi jabatan'], ans: 1, exp: 'Konflik kepentingan terjadi saat kepentingan pribadi, keluarga, atau kelompok dapat mempengaruhi pengambilan keputusan seorang ASN.' },
+      { q: 'Dalam kode etik ASN, "kesetiaan" kepada negara berarti…', opts: ['Loyal kepada atasan langsung', 'Mengutamakan kepentingan bangsa dan negara di atas golongan', 'Tidak pernah mengkritik kebijakan pemerintah', 'Selalu setuju dengan keputusan pimpinan'], ans: 1, exp: 'Kesetiaan ASN adalah kepada NKRI, Pancasila, dan UUD 1945—bukan kepada individu atau golongan.' },
+      { q: 'Whistleblowing dalam konteks pemerintahan adalah…', opts: ['Aktivitas meniup peluit dalam upacara', 'Pelaporan pelanggaran internal oleh anggota organisasi', 'Kebijakan transparansi anggaran', 'Program peningkatan kompetensi ASN'], ans: 1, exp: 'Whistleblowing adalah tindakan melaporkan dugaan pelanggaran atau kecurangan yang terjadi dalam organisasi.' },
+      { q: 'Prinsip netralitas ASN mengharuskan ASN untuk…', opts: ['Tidak memiliki pandangan politik', 'Tidak terlibat dalam kegiatan politik praktis', 'Mendukung partai yang memenangkan pemilu', 'Abstain dalam setiap pemilihan umum'], ans: 1, exp: 'ASN wajib bersikap netral dan tidak berpihak dari pengaruh mana pun—tetap bisa menggunakan hak pilih dalam Pemilu.' },
+      { q: 'Yang termasuk pelanggaran disiplin berat ASN adalah…', opts: ['Terlambat masuk kerja 3 hari', 'Melakukan korupsi atau penyalahgunaan wewenang', 'Tidak menghadiri rapat dinas', 'Berbeda pendapat dengan atasan'], ans: 1, exp: 'Korupsi, penyalahgunaan wewenang, dan tindak pidana lain termasuk pelanggaran disiplin berat yang dapat berakibat pemecatan.' },
+      { q: 'Prinsip "servant leadership" dalam pelayanan publik ASN menekankan…', opts: ['Pemimpin dilayani oleh bawahan', 'Pemimpin yang mengutamakan pelayanan kepada masyarakat', 'Efisiensi kerja di atas segalanya', 'Hierarki yang ketat dalam birokrasi'], ans: 1, exp: 'Servant leadership menempatkan pemimpin sebagai pelayan, mengutamakan kepentingan masyarakat dan bawahan.' },
+      { q: 'Tujuan utama disiplin ASN adalah…', opts: ['Membatasi kebebasan individu ASN', 'Menjamin tertib dan efisiensi penyelenggaraan pemerintahan', 'Menghukum ASN yang bermasalah', 'Meningkatkan jumlah sanksi administratif'], ans: 1, exp: 'Disiplin ASN bertujuan menjamin ketertiban dan efisiensi pelaksanaan tugas dalam rangka pelayanan prima kepada masyarakat.' },
+    ]
+  },
+  {
+    id: 'pengadaan',
+    icon: '📋',
+    iconBg: '#FFF5E0',
+    title: 'Pengadaan Barang &amp; Jasa',
+    desc: 'Regulasi, prosedur, dan etika dalam pengadaan barang/jasa pemerintah daerah.',
+    questions: 10, mins: 25,
+    category: 'Wajib',
+    progress: 100,
+    passed: true,
+    questions_data: [
+      { q: 'Perpres yang mengatur pengadaan barang/jasa pemerintah saat ini adalah…', opts: ['Perpres No. 54/2010', 'Perpres No. 16/2018 beserta perubahannya', 'Perpres No. 70/2012', 'Perpres No. 4/2015'], ans: 1, exp: 'Perpres No. 16 Tahun 2018 dan perubahannya (Perpres No. 12/2021) mengatur pengadaan barang/jasa pemerintah yang berlaku saat ini.' },
+      { q: 'E-purchasing melalui e-katalog LKPP digunakan untuk…', opts: ['Pengadaan langsung di bawah Rp50 juta', 'Pembelian barang/jasa yang sudah tayang dalam katalog elektronik', 'Tender kompetitif untuk proyek besar', 'Pengadaan jasa konsultansi'], ans: 1, exp: 'E-purchasing memungkinkan K/L/PD membeli langsung dari penyedia yang telah terdaftar dan tayang di e-katalog LKPP tanpa proses tender.' },
+      { q: 'PPK singkatan dari…', opts: ['Pejabat Pengadaan Kompeten', 'Pejabat Pembuat Komitmen', 'Panitia Pengadaan Kontrak', 'Pejabat Pemeriksa Keuangan'], ans: 1, exp: 'PPK (Pejabat Pembuat Komitmen) adalah pejabat yang bertanggung jawab atas pelaksanaan pengadaan barang/jasa.' },
+      { q: 'Nilai pengadaan langsung barang/jasa lainnya paling tinggi adalah…', opts: ['Rp50 juta', 'Rp200 juta', 'Rp500 juta', 'Rp1 miliar'], ans: 1, exp: 'Pengadaan langsung dapat dilakukan untuk pengadaan barang/jasa lainnya dengan nilai paling banyak Rp200 juta.' },
+      { q: 'Integrity pact (pakta integritas) dalam pengadaan berfungsi untuk…', opts: ['Mempercepat proses pengadaan', 'Mencegah KKN antara penyedia dan panitia pengadaan', 'Menentukan pemenang tender', 'Menetapkan nilai kontrak'], ans: 1, exp: 'Pakta integritas adalah pernyataan komitmen tertulis untuk mencegah KKN dalam proses pengadaan barang/jasa.' },
+      { q: 'Seleksi sederhana digunakan untuk pengadaan…', opts: ['Barang dengan nilai besar', 'Jasa konsultansi dengan nilai paling banyak Rp1 miliar', 'Pekerjaan konstruksi kecil', 'Pengadaan langsung di bawah Rp200 juta'], ans: 1, exp: 'Seleksi sederhana digunakan untuk pengadaan jasa konsultansi dengan nilai pagu paling banyak Rp1 miliar.' },
+      { q: 'BAST dalam pengadaan barang/jasa adalah dokumen…', opts: ['Berita Acara Serah Terima', 'Bukti Administrasi Syarat Teknis', 'Buku Acuan Standar Tender', 'Berkas Analisis Spesifikasi Teknis'], ans: 0, exp: 'BAST (Berita Acara Serah Terima) adalah dokumen yang menyatakan penyerahan barang/jasa dari penyedia kepada PPK telah diterima.' },
+      { q: 'Swakelola adalah pengadaan barang/jasa dimana…', opts: ['Dikerjakan oleh penyedia terpilih', 'Direncanakan, dilaksanakan, dan diawasi sendiri oleh instansi pemerintah', 'Dilaksanakan oleh BUMN', 'Menggunakan dana hibah luar negeri'], ans: 1, exp: 'Swakelola adalah pengadaan yang direncanakan dan dilaksanakan sendiri oleh instansi pemerintah, ORMAS, atau kelompok masyarakat.' },
+      { q: 'Sanggahan dalam proses tender diajukan paling lambat…', opts: ['3 hari kerja setelah pengumuman pemenang', '5 hari kerja setelah pengumuman pemenang', '7 hari kalender setelah kontrak ditandatangani', '14 hari setelah pelaksanaan pengadaan'], ans: 1, exp: 'Peserta dapat mengajukan sanggahan paling lambat 5 hari kerja setelah pengumuman pemenang pemilihan.' },
+      { q: 'Uang muka dalam kontrak pengadaan pemerintah paling banyak sebesar…', opts: ['10% dari nilai kontrak', '20% dari nilai kontrak', '30% dari nilai kontrak', '50% dari nilai kontrak'], ans: 1, exp: 'Pembayaran uang muka kepada penyedia dapat diberikan paling banyak 20% dari nilai kontrak untuk usaha kecil.' },
+    ]
+  },
+  {
+    id: 'keuangan',
+    icon: '💰',
+    iconBg: '#E0F2F2',
+    title: 'Pengelolaan Keuangan Daerah',
+    desc: 'Memahami prinsip, mekanisme, dan regulasi pengelolaan keuangan daerah yang akuntabel.',
+    questions: 10, mins: 25,
+    category: 'Teknis',
+    progress: 60,
+    passed: false,
+    questions_data: [
+      { q: 'APBD adalah singkatan dari…', opts: ['Anggaran Pembelanjaan Belanja Daerah', 'Anggaran Pendapatan dan Belanja Daerah', 'Administrasi Pengelolaan Belanja Daerah', 'Aturan Penganggaran Biaya Daerah'], ans: 1, exp: 'APBD (Anggaran Pendapatan dan Belanja Daerah) adalah rencana keuangan tahunan pemerintah daerah yang disetujui DPRD.' },
+      { q: 'Prinsip umum pengelolaan keuangan daerah meliputi hal berikut, KECUALI…', opts: ['Transparansi', 'Akuntabilitas', 'Diskresi penuh SKPD', 'Partisipatif'], ans: 2, exp: 'Prinsip pengelolaan keuangan daerah mencakup tertib, taat aturan, efisien, ekonomis, efektif, transparan, dan akuntabel—bukan diskresi penuh SKPD.' },
+      { q: 'PPKD singkatan dari…', opts: ['Pejabat Pengelola Keuangan Daerah', 'Panitia Pengendalian Keuangan Daerah', 'Program Pengelolaan Kas Daerah', 'Prosedur Pencairan Keuangan Daerah'], ans: 0, exp: 'PPKD (Pejabat Pengelola Keuangan Daerah) adalah Kepala SKPKD yang mempunyai tugas melaksanakan pengelolaan APBD.' },
+      { q: 'GU dalam mekanisme SPJ keuangan daerah adalah…', opts: ['Ganti Uang', 'Giro Umum', 'Gelombang Urunan', 'Gunakan Uang'], ans: 0, exp: 'GU (Ganti Uang) adalah mekanisme pengisian kembali kas bendahara pengeluaran setelah mempertanggungjawabkan pengeluaran sebelumnya.' },
+      { q: 'Dokumen Pelaksanaan Anggaran (DPA) ditetapkan oleh…', opts: ['Bupati/Walikota', 'PPKD atas nama Kepala Daerah', 'DPRD setempat', 'Kementerian Dalam Negeri'], ans: 1, exp: 'DPA-SKPD disahkan oleh PPKD atas nama Kepala Daerah setelah APBD ditetapkan.' },
+      { q: 'Pergeseran anggaran antar program dalam satu SKPD dilakukan dengan…', opts: ['Perubahan APBD', 'Revisi DPA-SKPD melalui persetujuan PPKD', 'Keputusan kepala SKPD secara mandiri', 'Izin DPRD'], ans: 1, exp: 'Pergeseran anggaran antar program dalam satu SKPD dilakukan melalui revisi DPA-SKPD dengan persetujuan PPKD.' },
+      { q: 'Laporan keuangan pemerintah daerah diperiksa oleh…', opts: ['Inspektorat Daerah', 'Badan Pemeriksa Keuangan (BPK)', 'BPKP', 'KPK'], ans: 1, exp: 'Laporan keuangan pemerintah daerah diperiksa oleh Badan Pemeriksa Keuangan (BPK) sesuai amanat konstitusi.' },
+      { q: 'Opini WTP (Wajar Tanpa Pengecualian) dari BPK berarti…', opts: ['Tidak ada temuan sama sekali', 'Laporan keuangan disajikan secara wajar sesuai standar akuntansi', 'Instansi bebas dari korupsi', 'Anggaran terserap 100%'], ans: 1, exp: 'WTP berarti laporan keuangan menyajikan informasi keuangan secara wajar dan sesuai Standar Akuntansi Pemerintahan (SAP)—bukan berarti bebas korupsi.' },
+      { q: 'SILPA adalah…', opts: ['Sisa Lebih Pembiayaan Anggaran tahun berjalan', 'Sistem Informasi Laporan Pemda', 'Saldo Iras Lama Pembiayaan Anggaran', 'Standar Informasi Laporan Pemerintah Akuntabel'], ans: 0, exp: 'SILPA (Sisa Lebih Pembiayaan Anggaran) adalah selisih lebih antara realisasi pendapatan dengan belanja serta pembiayaan neto.' },
+      { q: 'Bendahara pengeluaran SKPD bertanggung jawab secara…', opts: ['Jabatan saja', 'Pribadi atas uang yang dikelolanya', 'Kolektif bersama PPTK', 'Administratif kepada DPRD'], ans: 1, exp: 'Bendahara pengeluaran bertanggung jawab secara pribadi (uang) atas pengelolaan uang yang ada dalam kewenangannya.' },
+    ]
+  },
+  {
+    id: 'pelayanan',
+    icon: '🤝',
+    iconBg: '#F5E6B3',
+    title: 'Standar Pelayanan Publik',
+    desc: 'Prinsip, standar, dan inovasi dalam memberikan pelayanan prima kepada masyarakat.',
+    questions: 10, mins: 20,
+    category: 'Teknis',
+    progress: 0,
+    passed: false,
+    questions_data: [
+      { q: 'UU yang mengatur pelayanan publik di Indonesia adalah…', opts: ['UU No. 25/2009', 'UU No. 30/2014', 'UU No. 5/2014', 'UU No. 23/2014'], ans: 0, exp: 'UU No. 25 Tahun 2009 tentang Pelayanan Publik mengatur penyelenggaraan pelayanan publik oleh pemerintah.' },
+      { q: 'Maklumat pelayanan adalah…', opts: ['Laporan kinerja tahunan instansi', 'Pernyataan tertulis tentang standar pelayanan yang wajib dipenuhi penyelenggara', 'Pengumuman jadwal pelayanan', 'Formulir pengaduan masyarakat'], ans: 1, exp: 'Maklumat pelayanan adalah pernyataan kesanggupan penyelenggara layanan untuk memenuhi standar pelayanan yang telah ditetapkan.' },
+      { q: 'SP4N-LAPOR! adalah sistem untuk…', opts: ['Pengelolaan anggaran daerah', 'Pengelolaan pengaduan layanan publik secara nasional', 'Pelaporan LHKPN ASN', 'Sistem absensi pegawai'], ans: 1, exp: 'SP4N-LAPOR! (Sistem Pengelolaan Pengaduan Pelayanan Publik Nasional) adalah aplikasi pengaduan masyarakat yang terhubung dengan seluruh instansi pemerintah.' },
+      { q: 'Standar pelayanan menurut UU 25/2009 wajib memuat komponen, KECUALI…', opts: ['Jangka waktu penyelesaian', 'Biaya/tarif', 'Nama petugas pelayanan', 'Prosedur pelayanan'], ans: 2, exp: 'Komponen standar pelayanan meliputi dasar hukum, persyaratan, prosedur, jangka waktu, biaya, produk layanan, dan lain-lain—bukan nama petugas.' },
+      { q: '"No Wrong Door Policy" dalam pelayanan publik berarti…', opts: ['Tidak boleh ada pintu yang tertutup di kantor pelayanan', 'Masyarakat dapat mengakses layanan dari pintu masuk mana pun tanpa dirujuk berulang', 'Larangan menutup layanan sebelum jam kerja berakhir', 'Kebijakan anti-diskriminasi dalam pelayanan'], ans: 1, exp: 'No Wrong Door Policy memastikan masyarakat tidak perlu berpindah-pindah kantor dan dapat dilayani dari titik pertama mereka datang.' },
+      { q: 'Ombudsman RI berwenang menangani laporan masyarakat tentang…', opts: ['Korupsi pejabat pemerintah', 'Maladministrasi dalam penyelenggaraan pelayanan publik', 'Pemecatan pegawai swasta', 'Sengketa perdata antar warga'], ans: 1, exp: 'Ombudsman RI berwenang menerima dan menindaklanjuti laporan masyarakat atas dugaan maladministrasi dalam pelayanan publik.' },
+      { q: 'Indeks Kepuasan Masyarakat (IKM) digunakan untuk…', opts: ['Mengukur kinerja keuangan daerah', 'Mengukur tingkat kepuasan masyarakat terhadap pelayanan publik', 'Menilai kinerja individu ASN', 'Menghitung jumlah pengunjung kantor pelayanan'], ans: 1, exp: 'IKM adalah alat ukur untuk menilai kualitas pelayanan publik berdasarkan persepsi pengguna layanan.' },
+      { q: 'Prinsip PRIMA dalam pelayanan publik meliputi…', opts: ['Profesional, Ramah, Inovatif, Murah, Akuntabel', 'Cepat, tepat, mudah, murah, dan bisa dipercaya', 'Transparan, adil, efektif, efisien, dan humanis', 'Terstandar, mudah diakses, dan berkeadilan'], ans: 0, exp: 'Pelayanan PRIMA mencakup standar Profesional, Ramah, Inovatif, Murah, dan Akuntabel dalam setiap aspek layanan.' },
+      { q: 'PTSP singkatan dari…', opts: ['Pusat Terpadu Sistem Pemerintahan', 'Pelayanan Terpadu Satu Pintu', 'Program Teknologi Sistem Perizinan', 'Pusat Teknologi Standar Pelayanan'], ans: 1, exp: 'PTSP (Pelayanan Terpadu Satu Pintu) adalah sistem pelayanan perizinan dan non-perizinan di bawah satu atap untuk efisiensi.' },
+      { q: 'Batas waktu respons pengaduan layanan publik yang ditetapkan pemerintah adalah…', opts: ['Paling lama 5 hari kerja', 'Paling lama 14 hari kerja', 'Paling lama 30 hari kalender', 'Paling lama 60 hari kerja'], ans: 1, exp: 'Penyelenggara layanan wajib merespons pengaduan masyarakat paling lambat 14 hari kerja sejak diterima.' },
+    ]
+  },
+  {
+    id: 'tata-kelola',
+    icon: '🏛️',
+    iconBg: '#E8EEF8',
+    title: 'Tata Kelola Pemerintahan',
+    desc: 'Good governance, reformasi birokrasi, dan manajemen kinerja pemerintah daerah.',
+    questions: 10, mins: 25,
+    category: 'Strategis',
+    progress: 0,
+    passed: false,
+    questions_data: [
+      { q: 'Good Governance (Tata Kelola Pemerintahan yang Baik) didefinisikan sebagai…', opts: ['Pemerintah yang dipimpin oleh tokoh yang baik', 'Pengelolaan pemerintahan yang transparan, akuntabel, dan partisipatif', 'Pemerintahan yang bebas dari oposisi', 'Birokrasi dengan jumlah pegawai optimal'], ans: 1, exp: 'Good Governance merujuk pada proses dan tata cara pengelolaan pemerintahan yang mengedepankan transparansi, akuntabilitas, responsivitas, dan partisipasi.' },
+      { q: 'SAKIP (Sistem Akuntabilitas Kinerja Instansi Pemerintah) bertujuan untuk…', opts: ['Mengawasi korupsi di pemerintahan', 'Mewujudkan instansi pemerintah yang akuntabel dan berorientasi pada hasil', 'Mengelola keuangan negara secara digital', 'Mengintegrasikan sistem informasi antar instansi'], ans: 1, exp: 'SAKIP mendorong instansi pemerintah untuk merencanakan, melaksanakan, dan mempertanggungjawabkan program sesuai target kinerja yang ditetapkan.' },
+      { q: 'IKU dalam manajemen kinerja pemerintah adalah…', opts: ['Indikator Keberhasilan Umum', 'Indikator Kinerja Utama', 'Instruksi Kebijakan Urusan', 'Integrasi Kerja Unit'], ans: 1, exp: 'IKU (Indikator Kinerja Utama) adalah ukuran keberhasilan pencapaian sasaran strategis suatu instansi pemerintah.' },
+      { q: 'e-Government adalah…', opts: ['Pemerintah yang dipimpin oleh teknokrat', 'Penggunaan TIK untuk meningkatkan kualitas layanan dan kinerja pemerintah', 'Pemilihan pejabat pemerintah secara elektronik', 'Pemerintahan tanpa kantor fisik'], ans: 1, exp: 'e-Government memanfaatkan teknologi informasi dan komunikasi untuk transformasi hubungan pemerintah dengan warga, dunia usaha, dan sesama instansi.' },
+      { q: 'Prinsip Open Government (Pemerintahan Terbuka) menekankan…', opts: ['Keterbukaan data dan informasi pemerintah kepada publik', 'Gedung pemerintah yang terbuka 24 jam', 'Rekrutmen pegawai tanpa persyaratan tertutup', 'Anggaran yang bebas diakses oleh semua ASN'], ans: 0, exp: 'Open Government mendorong transparansi, partisipasi publik, dan kolaborasi dalam penyelenggaraan pemerintahan.' },
+      { q: 'Zona Integritas menuju WBK dalam reformasi birokrasi adalah…', opts: ['Wilayah Bebas Korupsi', 'Wilayah Birokrasi Kinerja', 'Wilayah Berbagi Keahlian', 'Wilayah Bebas Keluhan'], ans: 0, exp: 'WBK (Wilayah Bebas dari Korupsi) adalah predikat yang diberikan kepada satuan kerja yang berhasil melaksanakan reformasi birokrasi.' },
+      { q: 'Balanced Scorecard dalam pemerintahan daerah digunakan untuk…', opts: ['Mengukur keseimbangan anggaran', 'Mengelola kinerja dengan perspektif keuangan dan non-keuangan secara seimbang', 'Membagi tugas secara merata di setiap SKPD', 'Menyeimbangkan jumlah ASN pusat dan daerah'], ans: 1, exp: 'Balanced Scorecard mengintegrasikan pengukuran kinerja dari perspektif keuangan, pelanggan, proses internal, dan pembelajaran organisasi.' },
+      { q: 'RPJMD adalah dokumen perencanaan daerah untuk jangka waktu…', opts: ['1 tahun', '3 tahun', '5 tahun', '20 tahun'], ans: 2, exp: 'RPJMD (Rencana Pembangunan Jangka Menengah Daerah) adalah dokumen perencanaan pembangunan daerah untuk periode 5 tahun.' },
+      { q: 'Pengawasan internal pemerintah daerah dilaksanakan oleh…', opts: ['DPRD', 'Inspektorat Daerah', 'BPK', 'Komisi Ombudsman'], ans: 1, exp: 'Inspektorat Daerah adalah Aparat Pengawasan Intern Pemerintah (APIP) yang melaksanakan pengawasan internal di lingkungan pemerintah daerah.' },
+      { q: 'New Public Management (NPM) dalam pemerintahan berfokus pada…', opts: ['Menambah jumlah birokrasi', 'Efisiensi, orientasi pasar, dan manajemen berbasis hasil', 'Penguatan hierarki birokrasi tradisional', 'Sentralisasi pengambilan keputusan'], ans: 1, exp: 'NPM mengadopsi prinsip manajemen sektor swasta ke dalam pemerintahan untuk meningkatkan efisiensi dan efektivitas layanan publik.' },
+    ]
+  },
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let currentModule = null;
+let currentQ = 0;
+let answers = [];
+let timerInterval = null;
+let timeLeft = 0;
+let timeUsed = 0;
+let quizStartTime = 0;
+let answered = false;
+
+// ── UTILS ─────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const bar = document.getElementById('shared-topbar');
+  bar.style.display = (id === 'login') ? 'none' : 'block';
+  window.scrollTo(0, 0);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── LOGIN ─────────────────────────────────────────────────
+function doLogin() {
+  const nip = document.getElementById('inp-nip').value.trim();
+  const unit = document.getElementById('inp-unit').value;
+  if (!nip) { showToast('NIP tidak boleh kosong'); return; }
+  const name = 'Dewi Kusuma Rahayu, S.AP.';
+  const initials = 'DK';
+  document.getElementById('tb-name').textContent = name;
+  document.getElementById('tb-avatar').textContent = initials;
+  document.getElementById('wb-name').textContent = name;
+  document.getElementById('wb-unit').textContent = unit + ' • NIP: ' + nip;
+  showPage('dashboard');
+  renderModules();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────
+function renderModules() {
+  const grid = document.getElementById('module-grid');
+  grid.innerHTML = MODULES.map(m => `
+    <div class="module-card" onclick="startModule('${m.id}')">
+      <div class="module-icon" style="background:${m.iconBg}">${m.icon}</div>
+      <h3>${m.title}</h3>
+      <p>${m.desc}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span class="pill ${m.category === 'Wajib' ? 'pill-blue' : m.category === 'Teknis' ? 'pill-gold' : 'pill-green'}">${m.category}</span>
+        ${m.passed ? '<span class="pill pill-green">✓ Lulus</span>' : m.progress > 0 ? '<span class="pill pill-gold">Berlangsung</span>' : ''}
+      </div>
+      <div class="module-meta">
+        <span>📝 ${m.questions} Soal</span>
+        <span>⏱ ${m.mins} Menit</span>
+      </div>
+      <div class="progress-bar mt1">
+        <div class="progress-fill" style="width:${m.progress}%"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-light);margin-top:4px;">${m.progress}% selesai</div>
+    </div>
+  `).join('');
+}
+
+function goToDashboard() {
+  clearInterval(timerInterval);
+  showPage('dashboard');
+}
+
+// ── QUIZ ──────────────────────────────────────────────────
+function startModule(id) {
+  currentModule = MODULES.find(m => m.id === id);
+  currentQ = 0;
+  answers = new Array(currentModule.questions_data.length).fill(null);
+  timeLeft = currentModule.mins * 60;
+  timeUsed = 0;
+  quizStartTime = Date.now();
+
+  document.getElementById('quiz-title').textContent = currentModule.title.replace(/&amp;/g, '&');
+  document.getElementById('bc-quiz-title').textContent = currentModule.title.replace(/&amp;/g, '&');
+
+  showPage('quiz');
+  renderQuestion();
+  startTimer();
+}
+
+function renderQuestion() {
+  const data = currentModule.questions_data;
+  const q = data[currentQ];
+  answered = answers[currentQ] !== null;
+
+  // Header
+  const pct = ((currentQ + 1) / data.length) * 100;
+  document.getElementById('quiz-prog-label').textContent = `Soal ${currentQ + 1} dari ${data.length}`;
+  document.getElementById('quiz-prog-fill').style.width = pct + '%';
+  document.getElementById('q-number').textContent = `Soal ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.q;
+
+  // Options
+  const letters = ['A', 'B', 'C', 'D'];
+  const container = document.getElementById('options-container');
+  container.innerHTML = q.opts.map((opt, i) => {
+    let cls = 'option';
+    if (answered) {
+      if (i === q.ans) cls += ' correct';
+      else if (answers[currentQ] === i) cls += ' wrong';
+      else cls += ' disabled';
+    }
+    return `<div class="${cls}" onclick="selectOption(${i})">
+      <div class="option-letter">${letters[i]}</div>
+      <div>${opt}</div>
+    </div>`;
+  }).join('');
+
+  // Feedback
+  const fb = document.getElementById('feedback-box');
+  const fbIcon = document.getElementById('fb-icon');
+  const fbText = document.getElementById('fb-text');
+  if (answered) {
+    const isCorrect = answers[currentQ] === q.ans;
+    fb.className = 'feedback-box show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+    fbIcon.textContent = isCorrect ? '✅' : '❌';
+    fbText.innerHTML = `<strong>${isCorrect ? 'Jawaban Benar!' : 'Jawaban Salah.'}</strong><br/>${q.exp}`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  // Dots
+  renderDots();
+
+  // Nav buttons
+  document.getElementById('btn-prev').disabled = currentQ === 0;
+  const isLast = currentQ === data.length - 1;
+  const btn = document.getElementById('btn-next');
+  const allAnswered = answers.every(a => a !== null);
+  btn.textContent = isLast && allAnswered ? '✔ Lihat Hasil' : 'Selanjutnya →';
+  btn.onclick = (isLast && allAnswered) ? showResult : nextQuestion;
+}
+
+function renderDots() {
+  const dots = document.getElementById('q-dots');
+  dots.innerHTML = currentModule.questions_data.map((q, i) => {
+    let cls = 'q-dot';
+    if (i === currentQ) cls += ' current';
+    else if (answers[i] !== null) {
+      cls += answers[i] === q.ans ? ' correct-dot' : ' wrong-dot';
+    }
+    return `<div class="${cls}" title="Soal ${i+1}"></div>`;
+  }).join('');
+}
+
+function selectOption(idx) {
+  if (answers[currentQ] !== null) return;
+  answers[currentQ] = idx;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < currentModule.questions_data.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timeUsed++;
+    if (timeLeft <= 0) { clearInterval(timerInterval); showResult(); return; }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const el = document.getElementById('timer');
+  el.innerHTML = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (timeLeft <= 60 ? ' warning' : '');
+}
+
+// ── RESULT ────────────────────────────────────────────────
+function showResult() {
+  clearInterval(timerInterval);
+  const data = currentModule.questions_data;
+  let correct = 0, wrong = 0, skip = 0;
+  answers.forEach((a, i) => {
+    if (a === null) skip++;
+    else if (a === data[i].ans) correct++;
+    else wrong++;
+  });
+  const score = Math.round((correct / data.length) * 100);
+  const passed = score >= 75;
+
+  // Update module progress
+  currentModule.progress = 100;
+  if (passed) currentModule.passed = true;
+
+  // Score circle
+  const circ = 376.99;
+  const offset = circ - (score / 100) * circ;
+  document.getElementById('score-arc').style.strokeDashoffset = circ; // reset
+  setTimeout(() => { document.getElementById('score-arc').style.strokeDashoffset = offset; }, 100);
+  document.getElementById('score-arc').style.stroke = passed ? 'var(--success)' : score >= 50 ? 'var(--accent)' : 'var(--error)';
+
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-title').textContent = passed ? '🎉 Selamat, Anda Lulus!' : score >= 50 ? '📘 Hampir! Terus Berlatih' : '💪 Jangan Menyerah!';
+  document.getElementById('res-sub').textContent = passed
+    ? `Anda lulus dengan nilai ${score} dari 100. Pertahankan kompetensi Anda!`
+    : `Nilai Anda ${score}. Pelajari kembali materi dan ulangi kuis untuk lulus (≥75).`;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+
+  // Time
+  const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+  const em = Math.floor(elapsed / 60), es = elapsed % 60;
+  document.getElementById('res-time').textContent = `${String(em).padStart(2,'0')}:${String(es).padStart(2,'0')}`;
+
+  document.getElementById('bc-result-mod').textContent = currentModule.title.replace(/&amp;/g,'&');
+
+  // Certificate
+  const certBanner = document.getElementById('cert-banner');
+  const btnCert = document.getElementById('btn-cert');
+  certBanner.style.display = passed ? 'flex' : 'none';
+  btnCert.style.display = passed ? 'inline-flex' : 'none';
+
+  // Review
+  const list = document.getElementById('review-list');
+  list.innerHTML = data.map((q, i) => {
+    const a = answers[i];
+    const isCorrect = a === q.ans;
+    const letters = ['A','B','C','D'];
+    return `<div class="review-item ${isCorrect ? 'ri-correct' : 'ri-wrong'}">
+      <div class="ri-q">${i+1}. ${q.q}</div>
+      <div class="ri-a">
+        ${a !== null ? `Jawaban Anda: <strong>${letters[a]}. ${q.opts[a]}</strong>` : '<strong>Tidak dijawab</strong>'}<br/>
+        ${!isCorrect ? `Jawaban Benar: <strong>${letters[q.ans]}. ${q.opts[q.ans]}</strong><br/>` : ''}
+        <em style="color:var(--text-mid);font-size:12px;">${q.exp}</em>
+      </div>
+    </div>`;
+  }).join('');
+
+  showPage('result');
+  renderModules();
+}
+
+function retryQuiz() {
+  startModule(currentModule.id);
+}
+</script>
+</body>
+</html>
